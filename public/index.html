@@ -1,0 +1,113 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus Journal</title>
+<style>
+:root{font:16px system-ui;color:#182b28;background:#eff4f0;--paper:#fff;--line:#dce7df;--muted:#50665e;--green:#125b45;--soft:#e7f2eb}*{box-sizing:border-box}body{margin:0}body.dark{color:#e8f3ec;background:#182724;--paper:#223631;--line:#39544b;--muted:#bdd3c6;--green:#a3e4bf;--soft:#2c453b}aside{position:fixed;inset:0 auto 0 0;width:250px;background:#102e27;color:white;padding:34px 22px;display:flex;flex-direction:column;gap:30px}.logo{font-size:22px;font-weight:750;letter-spacing:-.6px;display:flex;gap:11px;align-items:center}.logo b{background:#bce8b0;color:#102e27;border-radius:12px;padding:8px;font-size:16px}nav{display:grid;gap:7px}button,input,select,textarea{font:inherit}button{cursor:pointer}nav button{border:0;background:transparent;text-align:left;color:#d0e6dc;padding:13px;border-radius:10px}nav button[aria-current=page],nav button:hover{background:#255044;color:white}.role{margin-top:auto;display:grid;gap:8px}.role select{color:white;background:#1a4338;border-color:#47695d}main{margin-left:250px;padding:28px clamp(18px,4vw,62px) 60px;max-width:1500px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:23px;color:var(--muted)}.pill{border-radius:100px;background:var(--soft);color:var(--green);padding:6px 11px;font-size:14px;display:inline-block}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;line-height:1.07}h2{font-size:21px;letter-spacing:-.025em}p{line-height:1.55;color:var(--muted)}.hero{background:#124d3d;color:white;border-radius:24px;padding:clamp(24px,5vw,50px);position:relative;overflow:hidden;margin-bottom:23px}.hero:before,.hero:after{content:'';position:absolute;border:1px solid #71af9290;border-radius:50%;width:340px;height:340px;right:-150px;top:-115px;pointer-events:none}.hero:after{right:-113px;top:-81px}.hero p{color:#d4eee0;margin-top:12px;max-width:42ch}.hero .pill{margin-bottom:16px}.intro{margin-bottom:24px}.intro p{margin-top:8px}.grid{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}.split{grid-template-columns:1.2fr 1fr}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;overflow-wrap:anywhere}.card h2{margin-bottom:12px}.big{font-size:32px;font-weight:750;margin-top:8px}.stack{display:grid;gap:14px;margin-bottom:18px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row p{font-size:14px}.track{background:var(--soft);height:8px;border-radius:50px;margin:5px 0 15px;overflow:hidden}.track span{height:100%;display:block;background:#4a9a70;border-radius:50px}.primary{background:#17634b;color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:650}.secondary{background:var(--soft);color:var(--green);border:0;border-radius:9px;padding:9px 12px}.form{display:grid;gap:13px}.form label{display:grid;gap:6px}.form .check{display:flex;align-items:center}input,select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;padding:9px;max-width:100%;min-width:0}textarea{resize:vertical;min-height:90px}small{font-size:14px;color:var(--muted)}.reply{padding:12px;border-radius:10px;background:var(--soft);margin-top:10px;white-space:pre-wrap}.question{white-space:pre-wrap;margin-top:10px}.notice{min-height:1.5em;color:var(--green);margin-bottom:10px}.course-icon{display:inline-grid;place-items:center;background:var(--soft);color:var(--green);font-weight:bold;border-radius:12px;width:42px;height:42px;margin-bottom:12px}.section-title{margin-bottom:12px}.actions{margin-top:12px}details{margin-top:12px}summary{cursor:pointer;color:var(--green)}details p{margin-top:8px;white-space:pre-wrap}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}@media(max-width:660px){aside{position:static;width:auto;padding:16px;gap:12px}nav{display:flex;flex-wrap:wrap;gap:4px}nav button{padding:8px;font-size:14px}.role{display:flex;align-items:center;margin:0}main{margin:0;padding:18px 14px 36px}.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+<aside><div class="logo"><b>CJ</b> Campus Journal</div><nav id="nav" aria-label="Разделы"></nav><label class="role">Демо-роль<select id="role"><option value="student">Студент</option><option value="teacher">Преподаватель</option></select></label></aside>
+<main><header><span>Учебный кабинет</span><span class="pill" id="profile"></span></header><div class="notice" id="notice" role="status" hidden></div><div id="view"></div></main>
+<script>
+const coursesSeed=[
+ {id:'log',name:'Основы логистики',teacher:'А. Садыкова',code:'ЛГ',material:'Как устроена цепь поставок\nПроследите путь товара от поставщика до покупателя. Выделите этапы перевозки, складирования и выдачи.'},
+ {id:'it',name:'Информационные технологии',teacher:'Е. Нурланов',code:'ИТ',material:'Структура веб-страницы\nHTML задаёт структуру страницы, CSS оформляет её, JavaScript отвечает за интерактивность.'},
+ {id:'math',name:'Высшая математика',teacher:'Д. Омарова',code:'МТ',material:'Производная функции\nНайдите производную f(x) = x² и объясните, что показывает её значение в точке x = 3.'}
+];
+const seed={role:'student',profiles:{student:{name:'Нұрсат',theme:'light'},teacher:{name:'Преподаватель',theme:'light'}},courses:coursesSeed,grades:[{course:'log',task:'Складская логистика',score:92},{course:'it',task:'Основы веба',score:86},{course:'math',task:'Производные',score:80}],questions:[]};
+const key='campus-journal-v1';
+let state;
+try {state=JSON.parse(localStorage.getItem(key)) || seed} catch {state=seed}
+const views={home:'Обзор',grades:'Оценки',analytics:'Аналитика',courses:'Курсы',questions:'Вопросы',settings:'Настройки'};
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const teacher=()=>state.role==='teacher';
+const profile=()=>state.profiles[state.role];
+const course=id=>state.courses.find(item=>item.id===id);
+const average=grades=>grades.length?Math.round(grades.reduce((sum,grade)=>sum+grade.score,0)/grades.length):null;
+const scoreText=value=>value===null?'—':value+' / 100';
+const options=()=>state.courses.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+' · '+esc(c.teacher)+'</option>').join('');
+const card=(title,body)=>'<section class="card"><h2>'+title+'</h2>'+body+'</section>';
+const intro=(title,description)=>'<div class="intro"><h1>'+title+'</h1><p>'+description+'</p></div>';
+const stats=()=>'<div class="grid">'+[['Средний балл',scoreText(average(state.grades))],['Курсы',state.courses.length],['Вопросы без ответа',state.questions.filter(q=>!q.answer).length]].map(([label,value])=>'<section class="card"><small>'+label+'</small><div class="big">'+value+'</div></section>').join('')+'</div>';
+const gradeList=()=>state.grades.slice().reverse().map(g=>'<div class="row"><div><strong>'+esc(g.task)+'</strong><p>'+esc(course(g.course)?.name)+'</p></div><span class="pill">'+scoreText(g.score)+'</span></div>').join('')||'<p>Оценок пока нет.</p>';
+function chart(){
+ return state.courses.map(c=>{
+  const grades=state.grades.filter(g=>g.course===c.id);
+  const score=average(grades);
+  return '<div class="row"><span>'+esc(c.name)+'</span><strong>'+scoreText(score)+'</strong></div><div class="track" aria-hidden="true"><span style="width:'+(score??0)+'%"></span></div><small>Количество оценок · '+grades.length+'</small>';
+ }).join('');
+}
+function home(){
+ return '<section class="hero"><span class="pill">Campus Journal</span><h1>Здравствуйте, '+esc(profile().name)+'!</h1><p>'+(teacher()?'Выставляйте оценки, добавляйте курсы и отвечайте на вопросы.':'Следите за оценками, открывайте материалы курсов и задавайте вопросы преподавателям.')+'</p></section>'+stats()+'<div class="grid split">'+card('Последние оценки',gradeList())+card('Успеваемость по курсам',chart())+'</div>';
+}
+function grades(){
+ return intro('Оценки',teacher()?'Журнал оценок студента '+esc(state.profiles.student.name)+'.':'Ваши результаты по заданиям.')+(teacher()?'<div class="stack">'+card('Выставить оценку','<form class="form" data-form="grade"><label>Курс<select name="course">'+options()+'</select></label><label>Задание<input name="task" required maxlength="100"></label><label>Баллы из 100<input name="score" type="number" min="0" max="100" required></label><div><button class="primary">Сохранить оценку</button></div></form>')+'</div>':'')+card('Журнал',gradeList());
+}
+function courses(){
+ const form='<form class="form" data-form="course"><label>Название<input name="name" required maxlength="80"></label><label>Преподаватель<input name="teacher" required maxlength="80"></label><label>Учебный материал<textarea name="material" required maxlength="2500"></textarea></label><div><button class="primary">Добавить курс</button></div></form>';
+ return intro('Курсы','Учебные материалы по предметам.')+'<div class="grid">'+state.courses.map(c=>'<section class="card"><span class="course-icon">'+esc(c.code)+'</span><h2>'+esc(c.name)+'</h2><p>'+esc(c.teacher)+'</p><details><summary>Открыть материал</summary><p>'+esc(c.material)+'</p></details></section>').join('')+'</div>'+(teacher()?card('Новый курс',form):'');
+}
+function questions(){
+ const form='<form class="form" data-form="question"><label>Курс и преподаватель<select name="course">'+options()+'</select></label><label>Ваш вопрос<textarea name="body" required maxlength="1000" placeholder="Например, когда нужно сдать задание?"></textarea></label><label class="check"><input type="checkbox" name="anonymous" checked> Отправить анонимно</label><div><button class="primary">Отправить вопрос</button></div></form>';
+ const list=state.questions.slice().reverse().map(q=>card(esc(course(q.course)?.name),'<small>'+esc(course(q.course)?.teacher)+' · '+esc(q.name||'Анонимно')+'</small><p class="question">'+esc(q.body)+'</p>'+(q.answer?'<p class="reply"><strong>Ответ преподавателя</strong><br>'+esc(q.answer)+'</p>':teacher()?'<form class="form actions" data-form="answer" data-id="'+q.id+'"><label>Ответ<textarea name="answer" required maxlength="1000"></textarea></label><div><button class="primary">Отправить ответ</button></div></form>':'<div class="actions"><span class="pill">Ожидает ответа</span></div>'))).join('');
+ return intro('Вопросы преподавателю',teacher()?'Вопросы по курсам и ваши ответы.':'Выберите курс и задайте вопрос. При анонимной отправке имя не сохраняется в сообщении.')+(!teacher()?'<div class="stack">'+card('Новый вопрос',form)+'</div>':'')+'<h2 class="section-title">'+(teacher()?'Входящие':'Мои вопросы')+'</h2><div class="stack">'+(list||'<p>Вопросов пока нет.</p>')+'</div>';
+}
+function settings(){
+ return intro('Настройки','Персональные настройки кабинета.')+card('Профиль','<form class="form" data-form="settings"><label>Имя<input name="name" required maxlength="60" value="'+esc(profile().name)+'"></label><label>Тема<select name="theme"><option value="light">Светлая</option><option value="dark" '+(profile().theme==='dark'?'selected':'')+'>Тёмная</option></select></label><div><button class="primary">Сохранить настройки</button></div></form>');
+}
+function render(message=''){
+ const page=location.hash.slice(1);
+ const active=Object.hasOwn(views,page)?page:'home';
+ document.body.classList.toggle('dark',profile().theme==='dark');
+ $('role').value=state.role;
+ $('profile').textContent=profile().name;
+ $('notice').textContent=message;
+ $('notice').hidden=!message;
+ $('nav').innerHTML=Object.entries(views).map(([id,name])=>'<button type="button" data-page="'+id+'"'+(id===active?' aria-current="page"':'')+'>'+name+'</button>').join('');
+ const pages={home,grades,courses,questions,settings,analytics:()=>intro('Аналитика','Средние баллы рассчитываются по оценкам в журнале.')+stats()+card('Средний балл по курсам',chart())};
+ $('view').innerHTML=pages[active]();
+}
+function save(message){
+ try {localStorage.setItem(key,JSON.stringify(state));render(message)} catch {render('Изменения сохранены до закрытия страницы. Браузер ограничил локальное хранение.')}
+}
+$('nav').onclick=event=>{
+ const button=event.target.closest('button[data-page]');
+ if(button)location.hash=button.dataset.page;
+};
+$('role').onchange=event=>{state.role=event.target.value;save('')};
+window.addEventListener('hashchange',()=>render());
+$('view').addEventListener('submit',event=>{
+ const form=event.target;
+ const type=form.dataset.form;
+ if(!type)return;
+ event.preventDefault();
+ const data=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
+ for(const field of form.querySelectorAll('[required]')){
+  if(!data[field.name]){
+   field.setCustomValidity('Заполните это поле.');
+   field.reportValidity();
+   field.addEventListener('input',()=>field.setCustomValidity(''),{once:true});
+   return;
+  }
+ }
+ if(type==='grade'&&teacher()){
+  state.grades.push({course:data.course,task:data.task,score:Number(data.score)});
+  save('Оценка добавлена.');
+ }
+ if(type==='course'&&teacher()){
+  state.courses.push({id:crypto.randomUUID(),name:data.name,teacher:data.teacher,material:data.material,code:data.name.slice(0,2).toUpperCase()});
+  save('Курс добавлен.');
+ }
+ if(type==='question'&&!teacher()){
+  state.questions.push({id:crypto.randomUUID(),course:data.course,body:data.body,name:data.anonymous?'':profile().name});
+  save('Вопрос отправлен.');
+ }
+ if(type==='answer'&&teacher()){
+  const question=state.questions.find(q=>q.id===form.dataset.id);
+  if(question){question.answer=data.answer;save('Ответ отправлен.')}
+ }
+ if(type==='settings'){
+  state.profiles[state.role]={name:data.name,theme:data.theme};
+  save('Настройки сохранены.');
+ }
+});
+render();
+</script>
+</html>
